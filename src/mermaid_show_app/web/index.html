@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mermaid Show</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel editor-panel">
+        <header>
+          <h1>Mermaid Show</h1>
+          <p>Offline Mermaid editor for quick flowcharts</p>
+        </header>
+        <label for="mermaid-input">Mermaid code</label>
+        <textarea id="mermaid-input" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="render-btn" type="button">Render</button>
+          <button id="reset-btn" type="button">Reset</button>
+          <button id="copy-btn" type="button">Copy SVG</button>
+          <button id="download-btn" type="button">Download SVG</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+      <section class="panel preview-panel">
+        <h2>Preview</h2>
+        <div id="preview" class="preview" role="img" aria-label="Mermaid diagram preview"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

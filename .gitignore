@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+harness/trace/failures/*.json
+!harness/trace/failures/README.md
+harness/memory/failure_patterns/latest-summary.json
+harness/memory/procedural/latest-refinement.md

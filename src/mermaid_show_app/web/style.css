@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --line: #d7deea;
+  --ink: #1f2937;
+  --muted: #516079;
+  --accent: #0369a1;
+  --accent-hover: #075985;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 5%, #eaf3ff 0%, var(--bg) 55%);
+}
+
+.layout {
+  width: min(1200px, 96vw);
+  margin: 16px auto;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.editor-panel h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.editor-panel p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin: 12px 0 8px;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 420px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+textarea:focus {
+  outline: 2px solid #bae6fd;
+  border-color: #7dd3fc;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.preview-panel h2 {
+  margin-top: 0;
+}
+
+.preview {
+  min-height: 560px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  overflow: auto;
+  padding: 10px;
+  background: #f9fbfe;
+}
+
+.preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  textarea {
+    min-height: 300px;
+  }
+
+  .preview {
+    min-height: 360px;
+  }
+}

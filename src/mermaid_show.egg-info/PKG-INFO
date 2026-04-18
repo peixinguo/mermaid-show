@@ -1,0 +1,67 @@
+Metadata-Version: 2.4
+Name: mermaid-show
+Version: 0.1.0
+Summary: Config-driven starter repository for harness engineering workflows
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: PyYAML>=6.0
+
+# mermaid-show
+
+`mermaid-show` is a repository template for harness engineering: it gives AI coding agents a stable repo-native runtime with docs, validation, failure traces, and refinement loops.
+
+## What you get
+- `AGENTS.md` as the short agent entrypoint.
+- `docs/` with architecture, development, bootstrap, product-context, and plan templates.
+- `scripts/` with validation, structure lint, quality lint, action pre-check, critic, refiner, and verify hooks.
+- `harness/` runtime directories for tasks, traces, and memory.
+- `harness/project.yaml` as the single config surface you customize per project.
+- `scripts/bootstrap_template.py` to rewrite the template into a project-specific starting point.
+
+## Quick start
+```bash
+cp -R ../mermaid-show my-new-project
+cd my-new-project
+python3 scripts/bootstrap_template.py --interactive
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python3 scripts/validate.py --task bootstrap-smoke
+```
+
+If you already know your target values, you can skip the prompts:
+
+```bash
+python3 scripts/bootstrap_template.py \
+  --project-name "My New Project" \
+  --project-slug my-new-project
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python3 scripts/validate.py --task bootstrap-smoke
+```
+
+Then follow `docs/BOOTSTRAP.md` to fill in source roots, commands, layer maps, and product context that are specific to the new repo.
+
+## Bootstrap Examples
+```bash
+python3 scripts/bootstrap_template.py \
+  --project-name "Weekly Ops" \
+  --project-slug weekly-ops \
+  --primary-language python \
+  --source-root src \
+  --build-command "python3 -m compileall -q src" \
+  --test-command "python3 -m unittest discover -s tests -p 'test_*.py'" \
+  --verify-command "python3 scripts/verify/smoke.py" \
+  --layer shared:0:src/weekly_ops/shared \
+  --layer services:1:src/weekly_ops/services \
+  --layer delivery:2:src/weekly_ops/api,src/weekly_ops/cli
+```
+
+Interactive mode asks only for the essentials:
+- project name
+- project slug
+- primary language
+- primary source root
+- optional command overrides
+- optional layer overrides

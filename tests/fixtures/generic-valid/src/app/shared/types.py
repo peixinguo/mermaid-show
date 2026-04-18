@@ -1,0 +1,1 @@
+TaskRecord = dict[str, str]

@@ -1,0 +1,37 @@
+project_name: Mermaid Show
+primary_language: generic
+source_roots:
+- src
+commands:
+  build:
+  - python3 -m compileall -q src
+  test:
+  - python3 -m unittest discover -s tests -p 'test_*.py'
+  verify:
+  - python3 scripts/verify/smoke.py
+layers:
+- name: shared
+  level: 0
+  paths:
+  - src/app/shared
+- name: core
+  level: 1
+  paths:
+  - src/app/core
+- name: delivery
+  level: 2
+  paths:
+  - src/app/api
+  - src/app/cli
+quality_rules:
+  max_file_lines: 400
+  block_print_in_python: true
+  block_console_log: true
+  block_bare_except: true
+  secret_patterns:
+  - (?i)(api[_-]?key|access[_-]?token|secret[_-]?key)\s*[:=]\s*.+
+  - '-----BEGIN (RSA|EC|OPENSSH|DSA)? ?PRIVATE KEY-----'
+agent_policy:
+  require_plan_for_medium_tasks: true
+  require_action_precheck_for_structural_changes: true
+  escalation_after_repeated_failures: 3

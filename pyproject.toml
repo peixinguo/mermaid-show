@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mermaid-show"
+version = "0.1.0"
+description = "Offline Mermaid GUI launcher with harness engineering workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+mermaid-show = "mermaid_show_app.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mermaid_show_app = ["web/*.html", "web/*.css", "web/*.js", "web/vendor/*.txt"]
